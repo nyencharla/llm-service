@@ -1,0 +1,12 @@
+[tool.pyright]
+include = ["llm_app"]
+exclude = ["**/__pycache__", "**/venv", "**/.venv"]
+venvPath = "."
+venv = "venv"
+pythonVersion = "3.9"
+typeCheckingMode = "basic"
+
+[project]
+name = "llm-service"
+version = "1.0.0"
+requires-python = ">=3.9"

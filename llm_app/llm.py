@@ -1,5 +1,4 @@
-import requests
-from config import GEMINI_API_KEY, GEMINI_MODEL
+from llm_app.config import GEMINI_API_KEY, GEMINI_MODEL
 import google.generativeai as genai
 
 genai.configure(api_key=GEMINI_API_KEY)
