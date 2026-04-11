@@ -1,9 +1,13 @@
 from fastapi import FastAPI
 from llm_app.schemas import (
-    ChatRequest, ChatResponse,
-    SummarizeRequest, EmbedRequest
+    AgentRequest,
+    AgentResponse,
+    ChatRequest,
+    ChatResponse,
+    EmbedRequest,
+    SummarizeRequest,
 )
-from llm_app import llm
+from llm_app import agent, llm
 
 app = FastAPI(title="LLM Service", version="1.0")
 
@@ -23,3 +27,12 @@ def summarize_endpoint(req: SummarizeRequest):
 @app.post("/embed")
 def embed_endpoint(req: EmbedRequest):
     return {"embedding": llm.embed(req.text)}
+
+
+@app.post("/agent", response_model=AgentResponse)
+def agent_endpoint(req: AgentRequest):
+    """
+    Simple agentic demo: the model picks tools (lookup_fact, add_integers), sees observations,
+    then returns a final_answer JSON when done.
+    """
+    return agent.run_agent(req.goal, max_steps=req.max_steps)
