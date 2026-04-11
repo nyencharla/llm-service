@@ -1,11 +1,13 @@
 from llm_app.config import GEMINI_API_KEY, GEMINI_MODEL
-import google.generativeai as genai
+from google.generativeai.client import configure
+from google.generativeai.embedding import embed_content
+from google.generativeai.generative_models import GenerativeModel
 
-genai.configure(api_key=GEMINI_API_KEY)
+configure(api_key=GEMINI_API_KEY)
 
 
 def chat(messages: list[str]) -> str:
-    model = genai.GenerativeModel(GEMINI_MODEL)
+    model = GenerativeModel(GEMINI_MODEL)
     # Joins the list of strings into a single prompt
     response = model.generate_content("\n".join(messages))
     return response.text
@@ -15,7 +17,7 @@ def summarize(text: str) -> str:
 
 def embed(text: str) -> list[float]:
     # Google uses 'text-embedding-004' as the standard embedding model
-    result = genai.embed_content(
+    result = embed_content(
         model="models/text-embedding-004",
         content=text,
         task_type="retrieval_query"
